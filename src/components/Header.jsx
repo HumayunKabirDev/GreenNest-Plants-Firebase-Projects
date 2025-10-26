@@ -36,9 +36,9 @@ const Header = () => {
                             <ul
                                 tabIndex="-1"
                                 className="menu menu-sm dropdown-content bg-base-100 rounded-box z-10 mt-3  py-3 w-35 px-5 shadow">
-                                <li><NavLink to="/" className={({ isActive }) => isActive ? " text-[#3CB371] border-b-2 border-b-[#004700] font-bold " : "font-semibold "}><IoHomeOutline/>Home</NavLink></li>
-                                <li><NavLink to="/plants" className={({ isActive }) => isActive ? " text-[#3CB371] border-b-2 border-b-[#004700] font-bold " : "font-semibold "}><RiTreeLine size={18}/>Plants</NavLink></li>
-                                <li><NavLink to="/myProfilePage" className={({ isActive }) => isActive ? " text-[#3CB371] border-b-2 border-b-[#004700] font-bold " : "font-semibold "}><CgProfile size={18}/> My Profile</NavLink></li>
+                                <li><NavLink to="/" className={({ isActive }) => isActive ? " text-[#3CB371] border-b-2 border-b-[#004700] font-bold " : "font-semibold "}><IoHomeOutline />Home</NavLink></li>
+                                <li><NavLink to="/plants" className={({ isActive }) => isActive ? " text-[#3CB371] border-b-2 border-b-[#004700] font-bold " : "font-semibold "}><RiTreeLine size={18} />Plants</NavLink></li>
+                                <li><NavLink to="/myProfilePage" className={({ isActive }) => isActive ? " text-[#3CB371] border-b-2 border-b-[#004700] font-bold " : "font-semibold "}><CgProfile size={18} /> My Profile</NavLink></li>
                             </ul>
                         </div>
                         <div className="flex items-center">
@@ -48,15 +48,20 @@ const Header = () => {
                     </div>
                     <div className="navbar-center hidden lg:flex">
                         <ul className="menu menu-horizontal px-1">
-                            <li><NavLink to="/" className={({ isActive }) => isActive ? " text-[#3CB371] border-b-2 border-b-[#004700] font-bold" : "font-semibold "}><IoHomeOutline/>Home</NavLink></li>
-                            <li><NavLink to="/plants" className={({ isActive }) => isActive ? " text-[#3CB371] border-b-2 border-b-[#004700] font-bold" : "font-semibold "}><RiTreeLine size={18}/>Plants</NavLink></li>
-                            <li><NavLink to="/myProfilePage" className={({ isActive }) => isActive ? " text-[#3CB371] border-b-2 border-b-[#004700] font-bold" : "font-semibold "}><CgProfile size={18}/> My Profile</NavLink></li>
+                            <li><NavLink to="/" className={({ isActive }) => isActive ? " text-[#3CB371] border-b-2 border-b-[#004700] font-bold" : "font-semibold "}><IoHomeOutline />Home</NavLink></li>
+                            <li><NavLink to="/plants" className={({ isActive }) => isActive ? " text-[#3CB371] border-b-2 border-b-[#004700] font-bold" : "font-semibold "}><RiTreeLine size={18} />Plants</NavLink></li>
+                            <li><NavLink to="/myProfilePage" className={({ isActive }) => isActive ? " text-[#3CB371] border-b-2 border-b-[#004700] font-bold" : "font-semibold "}><CgProfile size={18} /> My Profile</NavLink></li>
                         </ul>
                     </div>
                     <div className="navbar-end gap-5 flex mt-5 md:mt-0 flex-col md:flex-row w-full">
                         <div className="flex flex-col items-center">
                             <FaUserLarge className='border-3 text-[30px]  p-[2px] text-[#004700] border-[#004700] rounded-full' />
-                            <div className=""><small>{user && user.email}</small></div>
+                            <div className=""><small>{user && (
+                                <div className="flex items-center gap-2">
+                                    <img src={user.photoURL} alt={user.displayName} className="w-8 h-8 rounded-full" />
+                                    <span>{user.displayName}</span>
+                                </div>
+                            )}</small></div>
                         </div>
                         <div className="">
                             {
